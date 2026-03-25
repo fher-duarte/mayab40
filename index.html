@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta — Mayab 40 | Fher Duarte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--carbon:#1A1A17;--forest:#166534;--green-light:#22C55E;--sand:#D4C5A9;
+--cream:#FAF8F4;--text-sec:#8A8574;--white:#FFFFFF;
+--font-body:'DM Sans',sans-serif;--font-display:'DM Serif Display',serif;
+}
+html{scroll-behavior:auto}
+body{font-family:var(--font-body);background:var(--cream);color:var(--carbon);-webkit-font-smoothing:antialiased}
+.header{display:none}
+
+.hero{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px;position:relative;overflow:hidden;background:#0D1A0F}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%, rgba(22,101,52,0.35) 0%, transparent 60%),radial-gradient(ellipse at 70% 80%, rgba(22,101,52,0.2) 0%, transparent 50%);pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:0.5;pointer-events:none}
+
+.hero-inner{position:relative;z-index:2;max-width:480px}
+
+.hero-monogram{width:72px;height:72px;background:var(--forest);border-radius:16px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;justify-items:center;padding:8px;margin:0 auto 28px;box-shadow:0 0 60px rgba(34,197,94,0.15)}
+.hero-monogram span{font-size:20px;line-height:1;color:var(--cream)}
+.hero-monogram .bold{font-weight:700;opacity:1}
+.hero-monogram .light{font-weight:300;opacity:0.35}
+.hero-brand{font-size:16px;color:var(--cream);margin-bottom:4px}
+.hero-brand .first{font-weight:300}
+.hero-brand .last{font-weight:600;color:var(--green-light)}
+.hero-tagline{font-size:11px;color:var(--sand);letter-spacing:2px;text-transform:uppercase;margin-bottom:40px;opacity:0.6}
+
+.hero-label{font-size:11px;font-weight:500;color:var(--green-light);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero-title{font-family:var(--font-display);font-size:clamp(28px,7vw,44px);color:var(--cream);line-height:1.12;margin-bottom:12px}
+.hero-title em{font-style:normal;color:var(--green-light)}
+.hero-sub{font-size:15px;color:var(--sand);line-height:1.6;margin:0 auto 28px}
+.hero-meta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.hero-meta span{font-size:11px;color:var(--text-sec);background:rgba(255,255,255,0.06);padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.04)}
+
+.hero-cta{display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:var(--cream);font-family:var(--font-body);font-size:15px;font-weight:600;padding:14px 28px;border-radius:12px;border:none;cursor:pointer;transition:all 0.3s ease;text-decoration:none}
+.hero-cta:hover{background:#1a8a47;transform:translateY(-1px)}
+.hero-cta svg{width:16px;height:16px;animation:bounceDown 2s ease infinite}
+@keyframes bounceDown{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.tabs-nav{background:var(--cream);border-bottom:1px solid var(--sand);position:sticky;top:0;z-index:99;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs-nav::-webkit-scrollbar{display:none}
+.tabs-inner{max-width:720px;margin:0 auto;display:flex;padding:0 24px}
+.tab-btn{font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--text-sec);padding:14px 16px;border:none;background:none;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all 0.3s ease}
+.tab-btn:hover{color:var(--carbon)}
+.tab-btn.active{color:var(--forest);border-bottom-color:var(--forest)}
+.sections-wrap{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.section{display:none;padding:32px 24px 48px;animation:fadeUp 0.4s ease}
+.section.active{display:block}
+.section-inner{max-width:720px;margin:0 auto}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.section-label{font-size:11px;font-weight:600;color:var(--forest);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+.section-title{font-family:var(--font-display);font-size:clamp(22px,5vw,30px);color:var(--carbon);margin-bottom:20px;line-height:1.2}
+.card{background:var(--white);border:1px solid rgba(212,197,169,0.4);border-radius:12px;padding:20px;margin-bottom:14px}
+.card-dark{background:var(--carbon);border:none;color:var(--cream)}
+.card-dark .card-label{color:var(--sand)}
+.card-dark .card-value{color:var(--green-light)}
+.card-dark p{color:var(--sand)}
+.card-label{font-size:11px;color:var(--text-sec);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.card-value{font-size:28px;font-weight:600;color:var(--forest);line-height:1}
+.card-value small{font-size:14px;font-weight:400;color:var(--text-sec)}
+.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:480px){.card-grid{grid-template-columns:1fr}}
+.insight{background:var(--white);border-left:3px solid var(--forest);border-radius:0 12px 12px 0;padding:16px 20px;margin:20px 0}
+.insight p{font-size:14px;line-height:1.6;color:var(--carbon)}
+.insight strong{color:var(--forest)}
+.compare{width:100%;border-collapse:collapse;margin:20px 0;font-size:13px}
+.compare th{text-align:left;font-weight:500;color:var(--text-sec);font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:10px 12px;border-bottom:1px solid var(--sand)}
+.compare td{padding:10px 12px;border-bottom:1px solid rgba(212,197,169,0.3);vertical-align:top}
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:3px 8px;border-radius:12px}
+.badge-green{background:rgba(22,101,52,0.1);color:var(--forest)}
+.badge-sand{background:rgba(212,197,169,0.3);color:var(--text-sec)}
+.badge-red{background:rgba(220,50,50,0.1);color:#B91C1C}
+.timeline{position:relative;padding-left:28px;margin:24px 0}
+.timeline::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--forest),var(--sand))}
+.tl-item{position:relative;margin-bottom:28px}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{position:absolute;left:-28px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--cream)}
+.tl-item.delivery .tl-dot{background:var(--green-light);color:var(--carbon)}
+.tl-week{font-size:11px;font-weight:500;color:var(--forest);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px}
+.tl-title{font-size:16px;font-weight:600;color:var(--carbon);margin-bottom:4px}
+.tl-desc{font-size:13px;color:var(--text-sec);line-height:1.5}
+.tl-tag{display:inline-block;font-size:10px;font-weight:600;color:var(--forest);background:rgba(22,101,52,0.08);padding:3px 10px;border-radius:12px;margin-top:6px}
+.tl-tag.entregable{color:var(--green-light);background:rgba(34,197,94,0.1)}
+.price-card{background:var(--carbon);border-radius:16px;overflow:hidden;margin:24px 0}
+.price-header{padding:24px 24px 16px;text-align:center}
+.price-amount{font-family:var(--font-display);font-size:40px;color:var(--cream)}
+.price-amount span{font-size:16px;font-weight:400;color:var(--sand)}
+.price-currency{font-size:14px;color:var(--sand);margin-top:2px}
+.price-body{padding:0 24px 24px}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(212,197,169,0.1)}
+.price-row:last-child{border-bottom:none}
+.price-row .label{font-size:13px;color:var(--sand)}
+.price-row .value{font-size:14px;font-weight:600;color:var(--cream)}
+.price-row.total{border-top:2px solid var(--forest);margin-top:8px;padding-top:16px}
+.price-row.total .label{color:var(--cream);font-weight:600;font-size:14px}
+.price-row.total .value{color:var(--green-light);font-size:18px}
+.price-includes{margin:20px 0;list-style:none}
+.price-includes li{font-size:13px;color:var(--carbon);padding:8px 0;padding-left:20px;position:relative;line-height:1.5}
+.price-includes li::before{content:'';position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%;background:var(--forest)}
+.cta-section{text-align:center;padding:40px 24px;margin:24px 0}
+.cta-btn{display:inline-block;background:var(--forest);color:var(--cream);font-family:var(--font-body);font-size:15px;font-weight:600;padding:14px 32px;border-radius:10px;text-decoration:none;transition:all 0.3s ease;border:none;cursor:pointer}
+.cta-btn:hover{background:#0D4A25;transform:translateY(-1px)}
+.cta-text{font-size:13px;color:var(--text-sec);margin-top:10px}
+.next-section{display:flex;align-items:center;justify-content:center;margin-top:40px;padding-top:24px;border-top:1px solid rgba(212,197,169,0.4)}
+.next-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:1.5px solid var(--forest);color:var(--forest);font-family:var(--font-body);font-size:14px;font-weight:600;padding:12px 24px;border-radius:10px;cursor:pointer;transition:all 0.3s ease}
+.next-btn:hover{background:var(--forest);color:var(--cream)}
+.next-btn svg{width:16px;height:16px;transition:transform 0.3s ease}
+.next-btn:hover svg{transform:translateX(3px)}
+.footer{background:var(--carbon);padding:28px 24px;text-align:center}
+.footer p{font-size:12px;color:var(--text-sec);line-height:1.6}
+.footer .brand{color:var(--green-light);font-weight:600}
+.prose{font-size:14px;color:var(--carbon);line-height:1.7;margin-bottom:16px}
+.prose strong{color:var(--forest);font-weight:600}
+.phase-card{background:var(--white);border:1px solid rgba(212,197,169,0.4);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.phase-header{background:var(--forest);padding:14px 20px;display:flex;align-items:center;gap:10px}
+.phase-num{font-size:12px;font-weight:700;color:var(--cream);background:rgba(255,255,255,0.15);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.phase-name{font-size:14px;font-weight:600;color:var(--cream)}
+.phase-body{padding:16px 20px}
+.phase-body p{font-size:13px;color:var(--text-sec);line-height:1.6}
+.phase-deliverable{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:600;color:var(--green-light)}
+.phase-deliverable::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green-light)}
+.divider{width:50px;height:3px;background:var(--sand);border-radius:2px;margin:24px 0}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-monogram"><span class="bold">F</span><span class="light">H</span><span class="light">E</span><span class="bold">D</span></div>
+    <p class="hero-brand"><span class="first">Fher</span> <span class="last">Duarte</span></p>
+    <p class="hero-tagline">Tu negocio, con estrategia digital</p>
+
+    <p class="hero-label">Diagnóstico + Estrategia</p>
+    <h1 class="hero-title">Estrategia del Canal Digital<br><em>Mayab 40</em></h1>
+    <p class="hero-sub">Revisé las cuentas, analicé cómo están hoy, y armé una ruta para profesionalizar todo el canal digital de Mayab 40.</p>
+    <div class="hero-meta"><span>Preparado para Alejandro Zubieta</span><span>Marzo 2026</span></div>
+
+    <button class="hero-cta" onclick="window.scrollTo(0, document.getElementById('tabs-nav').getBoundingClientRect().top + window.pageYOffset)">
+      Ver resumen
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </button>
+  </div>
+</section>
+
+<nav class="tabs-nav" id="tabs-nav">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="resumen">Resumen</button>
+    <button class="tab-btn" data-tab="diagnostico">Diagnóstico</button>
+    <button class="tab-btn" data-tab="ruta">Ruta de trabajo</button>
+    <button class="tab-btn" data-tab="timeline">Timeline</button>
+    <button class="tab-btn" data-tab="inversion">Inversión</button>
+  </div>
+</nav>
+
+<div class="sections-wrap" id="sections-wrap">
+
+<section class="section active" id="resumen">
+  <div class="section-inner">
+    <p class="section-label">Contexto</p>
+    <h2 class="section-title">De dónde partimos</h2>
+    <p class="prose">Alejandro, antes que nada, se agradece la confianza. Me diste acceso completo a las cuentas del canal y eso me permitió hacer un análisis real de cómo están las cosas. Aquí te presento lo que encontré y mi propuesta de trabajo. Como contexto: tienes un sistema de televisión por cable en 5 pueblos de Yucatán, y hace unos años arrancaron un canal local con contenido que la gente realmente quiere ver: los partidos del pueblo, el carnaval, las corridas, las noticias de la región.</p>
+    <p class="prose">El canal estuvo 5 años sin actividad en redes, y ahora que lo retomaste quieres <strong>dejar la página de Facebook bien armada</strong>, entender si vale la pena buscar monetización, y sobre todo usar todo esto para que <strong>más gente contrate tu servicio de cable</strong>.</p>
+    <p class="prose">Me diste acceso a las cuentas, las revisé a fondo, y esto es lo que encontré y lo que te propongo.</p>
+    <div class="divider"></div>
+    <p class="section-label">Lo que vamos a lograr</p>
+    <h2 class="section-title">El plan en pocas palabras</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-label">Lo primero</div>
+        <p class="prose" style="margin:0">Dejar la <strong>página de Facebook lista para trabajar</strong>: bien configurada, verificada, y con accesos para que tu equipo en los pueblos pueda subir contenido sin necesitarte a ti.</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Lo importante</div>
+        <p class="prose" style="margin:0">Armar una <strong>estrategia comercial</strong> para que Mayab 40 te ayude a conseguir más clientes de cable y a generar ingresos con publicidad de los negocios locales.</p>
+      </div>
+    </div>
+    <div class="next-section">
+      <button class="next-btn" data-goto="diagnostico">Ver el diagnóstico <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="diagnostico">
+  <div class="section-inner">
+    <p class="section-label">Hallazgos</p>
+    <h2 class="section-title">Lo que encontré al revisar las cuentas</h2>
+    <p class="prose">Alejandro, esto es importante. Cuando platicamos me dijiste que tenías dos páginas de Facebook y que querías fusionarlas. Al entrar a las cuentas me encontré con algo diferente:</p>
+    <div class="insight">
+      <p><strong>Lo que tienes no son dos páginas.</strong> Una es un perfil personal (como una cuenta de Facebook normal) y la otra sí es una página de negocio. Facebook no permite fusionar un perfil con una página, así que la estrategia tiene que ser distinta.</p>
+    </div>
+    <p class="prose">Te explico qué tiene cada una:</p>
+    <div class="card-grid">
+      <div class="card-dark card">
+        <div class="card-label">Mayab40</div>
+        <div class="card-value">12,000 <small>seguidores</small></div>
+        <p style="font-size:12px;margin-top:8px;line-height:1.5">Esta sí es una página de negocio. Está registrada como "Canal de televisión", tiene buena dirección web (/mayab40) y es donde se ve el logo y la descripción del canal.</p>
+        <div style="margin-top:10px"><span class="badge badge-green">Esta es la que vamos a trabajar</span></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Mayab Cuarenta</div>
+        <div class="card-value" style="color:var(--carbon)">3,600 <small>seguidores</small></div>
+        <p style="font-size:12px;color:var(--text-sec);margin-top:8px;line-height:1.5">Esta es un perfil personal con 3,418 amigos. La dirección web todavía tiene el nombre del exempleado que la creó. No funciona como página de negocio.</p>
+        <div style="margin-top:10px"><span class="badge badge-sand">La usamos de puente y listo</span></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <p class="section-label">La comparación</p>
+    <table class="compare">
+      <thead><tr><th></th><th>Mayab40 (12K)</th><th>Mayab Cuarenta (3.6K)</th></tr></thead>
+      <tbody>
+        <tr><td>Tipo de cuenta</td><td><span class="badge badge-green">Página de negocio</span></td><td><span class="badge badge-sand">Perfil personal</span></td></tr>
+        <tr><td>Categoría</td><td>Canal de televisión</td><td>Creador digital</td></tr>
+        <tr><td>Verificación</td><td><span class="badge badge-red">Falta hacerla</span></td><td>No se puede</td></tr>
+        <tr><td>Herramientas de administración</td><td>Sí tiene</td><td>No tiene</td></tr>
+        <tr><td>Dirección web</td><td>/mayab40</td><td>/samuel.balan.94</td></tr>
+        <tr><td>Datos de contacto</td><td>Faltan por llenar</td><td>Vacíos</td></tr>
+      </tbody>
+    </table>
+    <div class="divider"></div>
+    <p class="section-label">¿Qué hacemos entonces?</p>
+    <h2 class="section-title">Concentrar todo en la página fuerte</h2>
+    <p class="prose">La jugada es sencilla: <strong>le metemos todo a la página Mayab40</strong>, la de 12,000 seguidores. Es la que ya está armada como página de negocio, la que se puede verificar, la que tiene las herramientas para administrar todo.</p>
+    <p class="prose">Con el perfil de "Mayab Cuarenta" lo que hacemos es publicar un aviso invitando a todos a seguir la página oficial, y poco a poco dejamos de usarla. No tiene caso invertirle tiempo a algo que Facebook puede bloquear en cualquier momento por ser un perfil personal usado como empresa.</p>
+    <div class="insight">
+      <p><strong>Sobre monetizar directamente en Facebook:</strong> Te soy honesto, con 15,000 seguidores en pueblos de Yucatán, lo que Facebook te pagaría por vistas o anuncios en tus videos sería muy poco. Donde sí hay dinero de verdad es en usar la página como vitrina para que la gente contrate tu cable y para venderle publicidad a los negocios del pueblo. Eso es lo que vamos a armar.</p>
+    </div>
+    <div class="next-section">
+      <button class="next-btn" data-goto="ruta">Ver la ruta de trabajo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ruta">
+  <div class="section-inner">
+    <p class="section-label">Plan de trabajo</p>
+    <h2 class="section-title">Cómo lo vamos a hacer</h2>
+    <p class="prose">El proyecto lo dividí en tres fases. Cada una tiene un objetivo claro y algo concreto que te entrego. Vamos paso a paso para no revolver las cosas.</p>
+    <div class="phase-card">
+      <div class="phase-header"><div class="phase-num">1</div><div class="phase-name">Setup y limpieza digital</div></div>
+      <div class="phase-body">
+        <p>Aquí me encargo de dejar la página de Mayab40 como debe estar. Hago la verificación de la empresa con tu constancia fiscal, lleno toda la información que hoy está vacía (teléfono, dirección, horarios, descripción del canal), actualizo la portada y el perfil si hace falta, quito enlaces que no sirven, y configuro los accesos para que Esteban y tu equipo en los pueblos puedan publicar contenido.</p>
+        <div class="phase-deliverable">La página lista para operar</div>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-header"><div class="phase-num">2</div><div class="phase-name">Guía de contenido</div></div>
+      <div class="phase-body">
+        <p>Te armo un documento sencillo que le puedas pasar a tu equipo para que sepan qué publicar, cuándo y cómo. Definimos juntos qué tipo de contenido funciona mejor (clips de partidos, avances de programación, fotos de eventos, anuncios del servicio), con qué frecuencia publicar, y cómo hacerlo bien desde el teléfono. También incluyo cómo despertar a los 12,000 seguidores que llevan 5 años sin ver nada del canal.</p>
+        <div class="phase-deliverable">Guía de contenido + calendario de publicación</div>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-header"><div class="phase-num">3</div><div class="phase-name">Estrategia comercial</div></div>
+      <div class="phase-body">
+        <p>Esta es la parte más importante. Vamos a armar cómo Mayab 40 te ayuda a ganar dinero de dos formas. Primero: que el contenido del canal sea la razón por la que la gente prefiera contratarte a ti en vez de Izzi o cualquier otro. Segundo: que los negocios del pueblo (el taller, la fonda, la tienda) puedan anunciarse contigo en un paquete de televisión + página de Facebook. Te entrego un modelo con precios sugeridos y cómo ofrecerlo.</p>
+        <div class="phase-deliverable">Estrategia comercial + paquetes de publicidad</div>
+      </div>
+    </div>
+    <div class="next-section">
+      <button class="next-btn" data-goto="timeline">Ver los tiempos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="timeline">
+  <div class="section-inner">
+    <p class="section-label">Cronograma</p>
+    <h2 class="section-title">4 semanas, 4 sesiones entre tú y yo</h2>
+    <p class="prose">Nos vemos una vez por semana para avanzar juntos. Entre sesión y sesión, yo trabajo por mi cuenta en los entregables.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot">1</div>
+        <div class="tl-week">Semana 1</div>
+        <div class="tl-title">Nos sentamos a platicar tu negocio</div>
+        <div class="tl-desc">Una sesión de una hora u hora y media donde me cuentas todo: cuántos clientes tienes, en qué pueblos, cuánto cobras, quién es tu competencia, qué contenido planeas hacer, quién va a manejar las redes. Con eso yo tengo lo que necesito para trabajar.</div>
+        <div class="tl-tag">Sesión contigo · 60-90 min</div>
+      </div>
+      <div class="tl-item delivery">
+        <div class="tl-dot">✓</div>
+        <div class="tl-week">Semana 1-2</div>
+        <div class="tl-title">Yo me encargo de la parte técnica</div>
+        <div class="tl-desc">Verifico la página, limpio la información, configuro los accesos. Esto lo hago por mi cuenta, tú solo necesitas mandarme la constancia fiscal y confirmar algunas cosas por WhatsApp.</div>
+        <div class="tl-tag entregable">Te entrego: la página lista</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">2</div>
+        <div class="tl-week">Semana 2</div>
+        <div class="tl-title">Te muestro la página y armamos el contenido</div>
+        <div class="tl-desc">Te presento cómo quedó todo configurado y trabajamos juntos en definir qué tipo de cosas vas a publicar, cada cuánto, y quién se encarga de qué.</div>
+        <div class="tl-tag">Sesión contigo · 45-60 min</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">3</div>
+        <div class="tl-week">Semana 3</div>
+        <div class="tl-title">La estrategia comercial</div>
+        <div class="tl-desc">Aquí te presento cómo usar el canal y la página para conseguir más clientes de cable y para venderle publicidad a los negocios del pueblo. Vemos juntos si los paquetes y precios hacen sentido para tu zona.</div>
+        <div class="tl-tag">Sesión contigo · 60 min</div>
+      </div>
+      <div class="tl-item delivery">
+        <div class="tl-dot">✓</div>
+        <div class="tl-week">Semana 4</div>
+        <div class="tl-title">Entrega de todo</div>
+        <div class="tl-desc">Te entrego la guía de contenido, la estrategia comercial, y el modelo de paquetes de publicidad. Resolvemos dudas y quedas listo para arrancar.</div>
+        <div class="tl-tag entregable">Te entrego: estrategia completa</div>
+      </div>
+    </div>
+    <div class="next-section">
+      <button class="next-btn" data-goto="inversion">Ver la inversión <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="inversion">
+  <div class="section-inner">
+    <p class="section-label">Inversión</p>
+    <h2 class="section-title">Cuánto cuesta y qué incluye</h2>
+    <div class="price-card">
+      <div class="price-header">
+        <div class="price-amount">$11,600 <span>MXN</span></div>
+        <div class="price-currency">Todo el proyecto · 4 semanas · IVA incluido</div>
+      </div>
+      <div class="price-body">
+        <div class="price-row"><span class="label">Honorarios</span><span class="value">$10,000</span></div>
+        <div class="price-row"><span class="label">IVA (16%)</span><span class="value">$1,600</span></div>
+        <div class="price-row total"><span class="label">Total</span><span class="value">$11,600 MXN</span></div>
+      </div>
+    </div>
+    <div class="insight" style="margin-top:20px;margin-bottom:24px">
+      <p><strong>Forma de pago:</strong> En dos exhibiciones. $5,800 al arrancar el proyecto y $5,800 contra entrega de todos los documentos. Se emite factura (CFDI) por cada pago.</p>
+    </div>
+    <p class="section-label" style="margin-top:28px">Esto es lo que incluye</p>
+    <ul class="price-includes">
+      <li>4 sesiones de trabajo conmigo (una por semana, por videollamada o presencial)</li>
+      <li>La página de Facebook completamente configurada, verificada y con accesos para tu equipo</li>
+      <li>Una guía de contenido con calendario para que tu gente sepa qué publicar y cuándo</li>
+      <li>Estrategia comercial con paquetes de publicidad para negocios locales</li>
+      <li>Comunicación directa conmigo por WhatsApp durante las 4 semanas</li>
+    </ul>
+    <div class="insight">
+      <p><strong>Esta propuesta tiene vigencia de 15 días.</strong> Después de esa fecha, los precios y mi disponibilidad pueden cambiar.</p>
+    </div>
+    <div class="cta-section">
+      <a href="https://wa.me/529811686594?text=Hola%20Fher%2C%20vi%20la%20propuesta%20de%20Mayab%2040%20y%20quiero%20platicar%20para%20arrancar" class="cta-btn">Hablemos por WhatsApp</a>
+      <p class="cta-text">Te contesto en menos de 24 horas</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="monogram" style="margin:0 auto 10px;width:28px;height:28px"><span class="bold" style="font-size:9px">F</span><span class="light" style="font-size:9px">H</span><span class="light" style="font-size:9px">E</span><span class="bold" style="font-size:9px">D</span></div>
+  <p><span class="brand">Fher Duarte</span> · Consultoría Digital</p>
+  <p style="margin-top:4px;opacity:0.6">Tu negocio, con estrategia digital.</p>
+</footer>
+
+</div><!-- end sections-wrap -->
+
+<script>
+const tabOrder = ['resumen','diagnostico','ruta','timeline','inversion'];
+
+function switchTab(tabName){
+  document.querySelectorAll('.tab-btn').forEach(t=>{
+    t.classList.toggle('active',t.dataset.tab===tabName);
+  });
+  document.querySelectorAll('.section').forEach(s=>{
+    s.classList.toggle('active',s.id===tabName);
+  });
+  window.scrollTo(0,0);
+  var el=document.getElementById('tabs-nav');
+  if(el) el.scrollIntoView();
+  setTimeout(()=>{
+    const a=document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+    if(a){const c=document.querySelector('.tabs-inner');c.scrollTo({left:a.offsetLeft-c.offsetWidth/2+a.offsetWidth/2,behavior:'smooth'});}
+  },50);
+}
+
+function getCurrentTabIndex(){
+  const active = document.querySelector('.tab-btn.active');
+  return active ? tabOrder.indexOf(active.dataset.tab) : 0;
+}
+
+function goNext(){
+  const i = getCurrentTabIndex();
+  if(i < tabOrder.length - 1) switchTab(tabOrder[i+1]);
+}
+
+function goPrev(){
+  const i = getCurrentTabIndex();
+  if(i > 0) switchTab(tabOrder[i-1]);
+}
+
+// Tab button clicks
+document.querySelectorAll('.tab-btn').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));
+
+// Next section buttons
+document.querySelectorAll('.next-btn').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.goto)));
+
+// Swipe navigation
+let touchStartX = 0;
+let touchStartY = 0;
+let touchEndX = 0;
+let touchEndY = 0;
+
+document.addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+  touchStartY = e.changedTouches[0].screenY;
+}, {passive: true});
+
+document.addEventListener('touchend', e => {
+  touchEndX = e.changedTouches[0].screenX;
+  touchEndY = e.changedTouches[0].screenY;
+  handleSwipe();
+}, {passive: true});
+
+function handleSwipe(){
+  const dx = touchEndX - touchStartX;
+  const dy = touchEndY - touchStartY;
+  // Only trigger if horizontal swipe is dominant and long enough
+  if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5){
+    if(dx < 0) goNext();  // swipe left = next
+    if(dx > 0) goPrev();  // swipe right = prev
+  }
+}
+</script>
+</body>
+</html>
